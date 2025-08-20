@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+     <a href="javascript:void(0)" onclick="start()">Active Notification</a>
+</body>
+<!-- Include an audio element in your HTML -->
+<audio id="notification-sound" src="sound/iphone_tritone.mp3" preload="auto"></audio> <!-- Replace 'sound/notification.mp3' with your audio file path -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/push.js/1.0.12/push.min.js"></script>
+<script>
+function start() {
+    // Play the notification sound
+    const audio = document.getElementById("notification-sound");
+    audio.play();
+
+    // Show the notification
+    Push.create('New Order!', {
+        icon: 'img/logo5.png',  // Replace with the path to your image
+        timeout: 0,             // Notification stays until manually closed
+        onClick: function () {
+            window.focus();
+            this.close();
+        }
+    });
+}
+</script>
+
+<script src="push.min.js"></script>
+<script src="serviceWorker.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</html>
